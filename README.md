@@ -30,7 +30,7 @@ Built the per-user PostgreSQL CRUD API, O(n) statistical Z-score anomaly detecto
 #### Issue 3: Flat dollar thresholds flagging normal payroll as anomalies ####
 - **What Went Wrong (Symptom):** A static threshold (amount > $1,000) falsely flagged routine contractor payroll while missing $400 spikes in low-cost SaaS subscriptions.
 - *****Root Cause:** Each expense category has a completely different baseline mean and variance.
-- **How I Solved It:** Replaced the flat threshold with per-category Z-score math (`z = (amount - mean) / stdDev`), flagging outliers relative to each category baseline.
+- ****How I Solved It:** Replaced the flat threshold with per-category Z-score math (`z = (amount - mean) / stdDev`), flagging outliers relative to each category baseline.
 - **Outcome:** Eliminated false anomaly flags on payroll while accurately catching cloud billing spikes.
 
 #### Issue 4: Multi-user data bleed, unguarded benchmark wipes, and CSV formula injection ####
