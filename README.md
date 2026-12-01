@@ -4,7 +4,7 @@
 
 **Live Demo:** https://finledger-demo.example.com  
 **Tech Stack:** React · TypeScript · Express · PostgreSQL · Tailwind CSS · CSV Engine  and nxins
-**Target Role Alignment:** Full-Stack / React Engineer ****
+****Target Role Alignment:** Full-Stack / React Engineer ****
 
 ---
 
