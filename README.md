@@ -16,7 +16,7 @@ Built the per-user PostgreSQL CRUD API, O(n) statistical Z-score anomaly detecto
 
 #### 3. Issues I Faced & How I Solved Them ####
 #### Issue 1: UI frame drops when filtering 2,500+ transaction rows on every keystroke ####
-- **What Went Wrong (Symptom):** Typing in the search bar caused noticeable input lag because 2,500 DOM rows and chart totals recalculated synchronously.
+- **##What Went Wrong (Symptom):** Typing in the search bar caused noticeable input lag because 2,500 DOM rows and chart totals recalculated synchronously.
 - **Root Cause:** Rendering thousands of table rows simultaneously overwhelmed layout recalculation, and category totals looped over the dataset multiple times.
 - **How I Solved It:** Switched to single-pass `O(n)` aggregation inside `useMemo` and windowed pagination (15 rows/page), keeping DOM node count constant regardless of dataset size.
 - **Outcome:** Maintained 60fps typing responsiveness even after generating 2,500+ stress-test records.
