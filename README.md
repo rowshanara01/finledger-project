@@ -25,7 +25,7 @@ Built the per-user PostgreSQL CRUD API, O(n) statistical Z-score anomaly detecto
 - **What Went Wrong (Symptom):** Opening exported reports in Excel shifted columns whenever a merchant name contained a comma (e.g., "Cloudflare, Inc.").
 - ****Root Cause:** Naive `fields.join(",")` serialization did not quote or escape fields containing commas or double quotes.
 - ****How I Solved It:** Implemented an RFC-4180 compliant CSV serializer that wraps special values in double quotes and escapes internal quotes.
-- **Outcome:** 100% clean CSV imports across Excel and Google Sheets.
+- ****Outcome:** 100% clean CSV imports across Excel and Google Sheets.
 
 #### Issue 3: Flat dollar thresholds flagging normal payroll as anomalies ####
 - *****What Went Wrong (Symptom):** A static threshold (amount > $1,000) falsely flagged routine contractor payroll while missing $400 spikes in low-cost SaaS subscriptions.
