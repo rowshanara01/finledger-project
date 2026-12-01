@@ -19,7 +19,7 @@ Built the per-user PostgreSQL CRUD API, O(n) statistical Z-score anomaly detecto
 - ****##What Went Wrong (Symptom):** Typing in the search bar caused noticeable input lag because 2,500 DOM rows and chart totals recalculated synchronously.
 - ****Root Cause:** Rendering thousands of table rows simultaneously overwhelmed layout recalculation, and category totals looped over the dataset multiple times.
 - ****How I Solved It:** Switched to single-pass `O(n)` aggregation inside `useMemo` and windowed pagination (15 rows/page), keeping DOM node count constant regardless of dataset size.
-- **Outcome:** Maintained 60fps typing responsiveness even after generating 2,500+ stress-test records.
+- ****Outcome:** Maintained 60fps typing responsiveness even after generating 2,500+ stress-test records.
 
 #### Issue 2: Commas inside merchant names breaking exported CSV columns and row ####
 - **What Went Wrong (Symptom):** Opening exported reports in Excel shifted columns whenever a merchant name contained a comma (e.g., "Cloudflare, Inc.").
